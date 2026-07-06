@@ -1,0 +1,10 @@
+[
+    {
+        "title": "CR7 Football Boots",
+        "description": "Premium CR7 football boots designed for speed, comfort, and superior ball control. Lightweight construction with durable materials, ideal for training and competitive matches.",
+        "vendor": "CR7",
+        "productType": "Football Boots",
+        "price": 129.99,
+        "image": "./images/cr7-boots.jpg"
+    }
+]
