@@ -4,12 +4,13 @@ const fs = require("fs");
 
 const {
     createProduct,
-    updatePrice,
+    createVariants,
+    updateVariants,
+    setInventory,
     stageUpload,
     attachImage,
     publishProduct
 } = require("./shopify");
-
 const {
     uploadImage
 } = require("./uploader");
@@ -25,19 +26,23 @@ async function uploadProduct(product) {
         // 1- Create Product
         const createdProduct = await createProduct(product);
 
+        console.log(createdProduct.variants.nodes);
+
         const productId = createdProduct.id;
         const variantId = createdProduct.variants.nodes[0].id;
 
-        console.log("Product Created ✅");
-
-        // 2- Update Price
-        await updatePrice(
+        await createVariants(
             productId,
-            variantId,
-            product.price
+            product
         );
-
-        console.log("Price Updated ✅");
+        await updateVariants(
+            productId,
+            product
+        );
+        await setInventory(
+            productId,
+            50
+        );
 
         // 3- Stage Upload
         const stagedTarget = await stageUpload(

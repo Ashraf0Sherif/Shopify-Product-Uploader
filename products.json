@@ -1,10 +1,75 @@
 [
-    {
-        "title": "CR7 Football Boots",
-        "description": "Premium CR7 football boots designed for speed, comfort, and superior ball control. Lightweight construction with durable materials, ideal for training and competitive matches.",
-        "vendor": "CR7",
-        "productType": "Football Boots",
+  {
+    "title": "Nike Air Zoom Pegasus 41 Running Shoes",
+    "description": "Lightweight running shoes featuring responsive cushioning, breathable mesh upper, and durable rubber outsole designed for everyday training.",
+    "vendor": "Nike",
+    "productType": "Running Shoes",
+
+    "colors": [
+      "Black",
+      "White",
+      "Red"
+    ],
+
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+
+    "variants": [
+      {
+        "color": "Black",
+        "size": "40",
         "price": 129.99,
-        "image": "./images/cr7-boots.jpg"
-    }
+        "sku": "NK-PG41-BLK-40"
+      },
+      {
+        "color": "Black",
+        "size": "41",
+        "price": 129.99,
+        "sku": "NK-PG41-BLK-41"
+      },
+      {
+        "color": "Black",
+        "size": "42",
+        "price": 129.99,
+        "sku": "NK-PG41-BLK-42"
+      },
+      {
+        "color": "White",
+        "size": "40",
+        "price": 134.99,
+        "sku": "NK-PG41-WHT-40"
+      },
+      {
+        "color": "White",
+        "size": "41",
+        "price": 134.99,
+        "sku": "NK-PG41-WHT-41"
+      },
+      {
+        "color": "White",
+        "size": "42",
+        "price": 134.99,
+        "sku": "NK-PG41-WHT-42"
+      },
+      {
+        "color": "Red",
+        "size": "43",
+        "price": 139.99,
+        "sku": "NK-PG41-RED-43"
+      },
+      {
+        "color": "Red",
+        "size": "44",
+        "price": 139.99,
+        "sku": "NK-PG41-RED-44"
+      }
+    ],
+
+    "image": "./images/nike-pegasus.jpg"
+  }
 ]

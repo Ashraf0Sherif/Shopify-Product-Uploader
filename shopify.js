@@ -2,11 +2,15 @@ require("dotenv").config();
 
 const axios = require("axios");
 const fs = require("fs");
-const FormData = require("form-data");
 
 const {
     CREATE_PRODUCT,
-    UPDATE_VARIANT,
+    CREATE_VARIANTS,
+    GET_VARIANTS,
+    UPDATE_VARIANTS,
+    GET_LOCATIONS,
+    SET_INVENTORY,
+    ACTIVATE_INVENTORY,
     STAGED_UPLOAD,
     ATTACH_MEDIA,
     PUBLISH_PRODUCT
@@ -19,7 +23,6 @@ const headers = {
     "Content-Type": "application/json",
     "X-Shopify-Access-Token": process.env.ADMIN_TOKEN
 };
-
 async function graphQL(query, variables = {}) {
 
     const response = await axios.post(
@@ -33,9 +36,23 @@ async function graphQL(query, variables = {}) {
         }
     );
 
-    if (response.data.errors) {
-        throw new Error(JSON.stringify(response.data.errors, null, 2));
+
+    if(response.data.errors){
+
+        console.log(
+            JSON.stringify(
+                response.data.errors,
+                null,
+                2
+            )
+        );
+
+        throw new Error(
+            JSON.stringify(response.data.errors)
+        );
+
     }
+
 
     return response.data.data;
 }
@@ -43,6 +60,30 @@ async function graphQL(query, variables = {}) {
 async function createProduct(product) {
 
     console.log(`Creating ${product.title}...`);
+
+    const productOptions = [];
+
+    if (product.colors?.length) {
+
+        productOptions.push({
+            name: "Color",
+            values: product.colors.map(color => ({
+                name: color
+            }))
+        });
+
+    }
+
+    if (product.sizes?.length) {
+
+        productOptions.push({
+            name: "Size",
+            values: product.sizes.map(size => ({
+                name: size
+            }))
+        });
+
+    }
 
     const data = await graphQL(
         CREATE_PRODUCT,
@@ -52,12 +93,14 @@ async function createProduct(product) {
                 descriptionHtml: product.description,
                 vendor: product.vendor,
                 productType: product.productType,
-                status: "ACTIVE"
+                status: "ACTIVE",
+                productOptions
             }
         }
     );
 
     if (data.productCreate.userErrors.length) {
+
         throw new Error(
             JSON.stringify(
                 data.productCreate.userErrors,
@@ -65,30 +108,166 @@ async function createProduct(product) {
                 2
             )
         );
+
     }
+
+    const locationId = await getLocationId();
+
+    console.log(locationId);
+
+
 
     return data.productCreate.product;
 
 }
 
-async function updatePrice(
-    productId,
-    variantId,
-    price
-) {
+/**
+ * Build variants automatically
+ */
+function buildVariants(product) {
 
-    console.log("Updating Price...");
+    return product.variants.map(v => ({
 
+        price: v.price.toString(),
+
+        optionValues: [
+            {
+                optionName: "Color",
+                name: v.color
+            },
+            {
+                optionName: "Size",
+                name: v.size
+            }
+        ]
+
+    }));
+
+}
+
+async function createVariants(productId, product) {
+
+
+
+    const variants = buildVariants(product);
+    variants.shift();
+    console.log("===== CREATE_VARIANTS =====");
+    console.log(CREATE_VARIANTS);
+
+    console.log("===== VARIABLES =====");
+    console.log(JSON.stringify({
+        productId,
+        variants
+    }, null, 2));
     const data = await graphQL(
-        UPDATE_VARIANT,
+        CREATE_VARIANTS,
         {
             productId,
-            variants: [
-                {
-                    id: variantId,
-                    price: price.toString()
-                }
+            variants
+        }
+    );
+
+    if (data.productVariantsBulkCreate.userErrors.length) {
+
+        throw new Error(
+            JSON.stringify(
+                data.productVariantsBulkCreate.userErrors,
+                null,
+                2
+            )
+        );
+
+    }
+
+    console.log(
+        `${data.productVariantsBulkCreate.productVariants.length} variants created ✅`
+    );
+
+}
+
+async function deleteDefaultVariant(
+    productId,
+    variantId
+) {
+
+    console.log("Deleting default variant...");
+
+    const data = await graphQL(
+        DELETE_VARIANTS,
+        {
+            productId,
+            variantsIds: [
+                variantId
             ]
+        }
+    );
+
+    if (data.productVariantsBulkDelete.userErrors.length) {
+
+        throw new Error(
+            JSON.stringify(
+                data.productVariantsBulkDelete.userErrors,
+                null,
+                2
+            )
+        );
+
+    }
+
+    console.log("Default Variant Deleted ✅");
+
+}
+async function updateVariants(productId, product) {
+
+    console.log("Updating variants...");
+
+    const variantsResponse = await graphQL(
+        GET_VARIANTS,
+        {
+            id: productId
+        }
+    );
+
+    const shopifyVariants =
+        variantsResponse.product.variants.nodes;
+
+    const variantsToUpdate = [];
+
+    for (const shopifyVariant of shopifyVariants) {
+
+        const [color, size] =
+            shopifyVariant.title.split(" / ");
+
+        const localVariant =
+            product.variants.find(v =>
+                v.color === color &&
+                v.size === size
+            );
+
+        if (!localVariant)
+            continue;
+
+        variantsToUpdate.push({
+            id: shopifyVariant.id,
+            price: localVariant.price.toString()
+        });
+
+    }
+
+    console.log("===== QUERY =====");
+    console.log(UPDATE_VARIANTS);
+
+    console.log("===== VARIABLES =====");
+    console.log(JSON.stringify({
+        productId,
+        variants: variantsToUpdate
+    }, null, 2));
+
+    const data = await graphQL(
+        UPDATE_VARIANTS,
+        {
+            productId,
+            variants: variantsToUpdate
         }
     );
 
@@ -102,6 +281,7 @@ async function updatePrice(
         );
     }
 
+    console.log("Variants Updated ✅");
 }
 
 async function stageUpload(imagePath) {
@@ -109,8 +289,6 @@ async function stageUpload(imagePath) {
     console.log("Creating staged upload...");
 
     const stat = fs.statSync(imagePath);
-
-    const mutation = STAGED_UPLOAD;
 
     const variables = {
 
@@ -135,7 +313,7 @@ async function stageUpload(imagePath) {
     };
 
     const data = await graphQL(
-        mutation,
+        STAGED_UPLOAD,
         variables
     );
 
@@ -175,22 +353,119 @@ async function attachImage(productId, imageUrl) {
     console.log("Image attached successfully ✅");
 
 }
+async function getLocationId() {
 
-module.exports = {
+    console.log("Getting Locations...");
 
-    graphQL,
+    const data = await graphQL(
+        GET_LOCATIONS
+    );
 
-    createProduct,
+    console.log(data.locations.nodes);
 
-    updatePrice,
+    return data.locations.nodes[0].id;
 
-    stageUpload,
+}
 
-    attachImage,
+async function getVariants(productId) {
 
-    publishProduct
+    const data = await graphQL(
+        GET_VARIANTS,
+        {
+            id: productId
+        }
+    );
 
-};
+    console.log(data.product.variants.nodes);
+
+    return data.product.variants.nodes;
+
+}
+async function setInventory(productId, quantity = 50) {
+
+    console.log("Setting inventory...");
+
+    const variants = await getVariants(productId);
+
+    const locationId = await getLocationId();
+
+
+    // Activate inventory first
+    for (const variant of variants) {
+
+        await activateInventory(
+            variant.inventoryItem.id,
+            locationId
+        );
+
+    }
+
+
+    const quantities = variants.map(variant => ({
+        inventoryItemId: variant.inventoryItem.id,
+        locationId,
+        quantity
+    }));
+
+
+    const data = await graphQL(
+        SET_INVENTORY,
+        {
+            input: {
+                reason: "correction",
+                name: "available",
+                ignoreCompareQuantity: true,
+                quantities
+            }
+        }
+    );
+
+
+    if (data.inventorySetQuantities.userErrors.length) {
+
+        throw new Error(
+            JSON.stringify(
+                data.inventorySetQuantities.userErrors,
+                null,
+                2
+            )
+        );
+
+    }
+
+
+    console.log("Inventory Updated ✅");
+
+}
+
+async function activateInventory(
+    inventoryItemId,
+    locationId
+) {
+
+    const data = await graphQL(
+        ACTIVATE_INVENTORY,
+        {
+            inventoryItemId,
+            locationId
+        }
+    );
+
+
+    if(data.inventoryActivate.userErrors.length){
+
+        throw new Error(
+            JSON.stringify(
+                data.inventoryActivate.userErrors,
+                null,
+                2
+            )
+        );
+
+    }
+
+}
+
 async function publishProduct(productId) {
 
     console.log("Publishing...");
@@ -223,3 +498,27 @@ async function publishProduct(productId) {
 
 }
 
+
+module.exports = {
+
+    graphQL,
+
+    createProduct,
+
+    createVariants,
+
+    updateVariants,
+
+    setInventory,
+
+    getLocationId,
+
+    getVariants,
+
+    stageUpload,
+
+    attachImage,
+
+    publishProduct
+
+};
