@@ -6,6 +6,7 @@ const {
     createProduct,
     createVariants,
     updateVariants,
+    registerTranslations,
     setInventory,
     stageUpload,
     attachImage,
@@ -42,6 +43,11 @@ async function uploadProduct(product) {
         await setInventory(
             productId,
             50
+        );
+
+        await registerTranslations(
+            productId,
+            product
         );
 
         // 3- Stage Upload

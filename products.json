@@ -1,75 +1,108 @@
 [
   {
-    "title": "Nike Air Zoom Pegasus 41 Running Shoes",
-    "description": "Lightweight running shoes featuring responsive cushioning, breathable mesh upper, and durable rubber outsole designed for everyday training.",
-    "vendor": "Nike",
-    "productType": "Running Shoes",
+    "title": {
+      "en": "Adidas Essentials 3-Stripes Hoodie",
+      "ar": "هودي أديداس إسينشالز ثلاثي الخطوط"
+    },
+
+    "description": {
+      "en": "Comfortable fleece hoodie featuring the iconic 3-Stripes design, adjustable drawstring hood, kangaroo pocket, and soft cotton blend fabric for everyday wear.",
+      "ar": "هودي مريح مصنوع من قماش الفليس الناعم، يتميز بتصميم الخطوط الثلاثة الشهير من أديداس، وقبعة قابلة للتعديل، وجيب أمامي كبير، ومناسب للاستخدام اليومي."
+    },
+
+    "vendor": "Adidas",
+    "productType": "Hoodies",
 
     "colors": [
       "Black",
-      "White",
-      "Red"
+      "Gray",
+      "Navy"
     ],
 
     "sizes": [
-      "40",
-      "41",
-      "42",
-      "43",
-      "44"
+      "S",
+      "M",
+      "L",
+      "XL"
     ],
 
     "variants": [
       {
         "color": "Black",
-        "size": "40",
-        "price": 129.99,
-        "sku": "NK-PG41-BLK-40"
+        "size": "S",
+        "price": 69.99,
+        "sku": "AD-HDY-BLK-S"
       },
       {
         "color": "Black",
-        "size": "41",
-        "price": 129.99,
-        "sku": "NK-PG41-BLK-41"
+        "size": "M",
+        "price": 69.99,
+        "sku": "AD-HDY-BLK-M"
       },
       {
         "color": "Black",
-        "size": "42",
-        "price": 129.99,
-        "sku": "NK-PG41-BLK-42"
+        "size": "L",
+        "price": 69.99,
+        "sku": "AD-HDY-BLK-L"
       },
       {
-        "color": "White",
-        "size": "40",
-        "price": 134.99,
-        "sku": "NK-PG41-WHT-40"
+        "color": "Black",
+        "size": "XL",
+        "price": 69.99,
+        "sku": "AD-HDY-BLK-XL"
+      },
+
+      {
+        "color": "Gray",
+        "size": "S",
+        "price": 74.99,
+        "sku": "AD-HDY-GRY-S"
       },
       {
-        "color": "White",
-        "size": "41",
-        "price": 134.99,
-        "sku": "NK-PG41-WHT-41"
+        "color": "Gray",
+        "size": "M",
+        "price": 74.99,
+        "sku": "AD-HDY-GRY-M"
       },
       {
-        "color": "White",
-        "size": "42",
-        "price": 134.99,
-        "sku": "NK-PG41-WHT-42"
+        "color": "Gray",
+        "size": "L",
+        "price": 74.99,
+        "sku": "AD-HDY-GRY-L"
       },
       {
-        "color": "Red",
-        "size": "43",
-        "price": 139.99,
-        "sku": "NK-PG41-RED-43"
+        "color": "Gray",
+        "size": "XL",
+        "price": 74.99,
+        "sku": "AD-HDY-GRY-XL"
+      },
+
+      {
+        "color": "Navy",
+        "size": "S",
+        "price": 79.99,
+        "sku": "AD-HDY-NVY-S"
       },
       {
-        "color": "Red",
-        "size": "44",
-        "price": 139.99,
-        "sku": "NK-PG41-RED-44"
+        "color": "Navy",
+        "size": "M",
+        "price": 79.99,
+        "sku": "AD-HDY-NVY-M"
+      },
+      {
+        "color": "Navy",
+        "size": "L",
+        "price": 79.99,
+        "sku": "AD-HDY-NVY-L"
+      },
+      {
+        "color": "Navy",
+        "size": "XL",
+        "price": 79.99,
+        "sku": "AD-HDY-NVY-XL"
       }
     ],
 
-    "image": "./images/nike-pegasus.jpg"
+    "image": "./images/adidas-hoodie.jpg"
   }
 ]

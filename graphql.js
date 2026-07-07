@@ -298,11 +298,68 @@ mutation InventoryActivate(
 }
 `;
 
+const GET_TRANSLATABLE_RESOURCE = `
+query GetTranslatableResource($resourceId: ID!) {
+
+  translatableResource(
+    resourceId: $resourceId
+  ) {
+
+    translatableContent {
+
+      key
+
+      value
+
+      digest
+
+      locale
+
+    }
+
+  }
+
+}
+`;
+
+const REGISTER_TRANSLATIONS = `
+mutation RegisterTranslations(
+  $resourceId: ID!,
+  $translations: [TranslationInput!]!
+) {
+
+  translationsRegister(
+    resourceId: $resourceId,
+    translations: $translations
+  ) {
+
+    translations {
+
+      key
+      locale
+      value
+
+    }
+
+    userErrors {
+
+      field
+      message
+
+    }
+
+  }
+
+}
+`;
+
 module.exports = {
   CREATE_PRODUCT,
   CREATE_VARIANTS,
   GET_VARIANTS,
   UPDATE_VARIANTS,
+  GET_TRANSLATABLE_RESOURCE,
+  REGISTER_TRANSLATIONS,
   GET_LOCATIONS,
   SET_INVENTORY,
   ACTIVATE_INVENTORY,

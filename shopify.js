@@ -8,6 +8,8 @@ const {
     CREATE_VARIANTS,
     GET_VARIANTS,
     UPDATE_VARIANTS,
+    GET_TRANSLATABLE_RESOURCE,
+    REGISTER_TRANSLATIONS,
     GET_LOCATIONS,
     SET_INVENTORY,
     ACTIVATE_INVENTORY,
@@ -37,7 +39,7 @@ async function graphQL(query, variables = {}) {
     );
 
 
-    if(response.data.errors){
+    if (response.data.errors) {
 
         console.log(
             JSON.stringify(
@@ -89,8 +91,8 @@ async function createProduct(product) {
         CREATE_PRODUCT,
         {
             product: {
-                title: product.title,
-                descriptionHtml: product.description,
+                title: product.title.en,
+                descriptionHtml: product.description.en,
                 vendor: product.vendor,
                 productType: product.productType,
                 status: "ACTIVE",
@@ -452,7 +454,7 @@ async function activateInventory(
     );
 
 
-    if(data.inventoryActivate.userErrors.length){
+    if (data.inventoryActivate.userErrors.length) {
 
         throw new Error(
             JSON.stringify(
@@ -463,6 +465,96 @@ async function activateInventory(
         );
 
     }
+
+}
+
+async function registerTranslations(
+    productId,
+    product
+) {
+
+    console.log("Registering Arabic translation...");
+
+    // 1- Get digests
+    const response = await graphQL(
+        GET_TRANSLATABLE_RESOURCE,
+        {
+            resourceId: productId
+        }
+    );
+
+    const content =
+        response.translatableResource.translatableContent;
+
+    const titleDigest =
+        content.find(c => c.key === "title")?.digest;
+
+    const bodyDigest =
+        content.find(c => c.key === "body_html")?.digest;
+
+    const translations = [];
+
+    if (titleDigest) {
+
+        translations.push({
+
+            locale: "ar",
+
+            key: "title",
+
+            value: product.title.ar,
+
+            translatableContentDigest: titleDigest
+
+        });
+
+    }
+
+    if (bodyDigest) {
+
+        translations.push({
+
+            locale: "ar",
+
+            key: "body_html",
+
+            value: product.description.ar,
+
+            translatableContentDigest: bodyDigest
+
+        });
+
+    }
+
+    if (!translations.length) {
+
+        console.log("No translations found.");
+
+        return;
+
+    }
+
+    const data = await graphQL(
+        REGISTER_TRANSLATIONS,
+        {
+            resourceId: productId,
+            translations
+        }
+    );
+
+    if (data.translationsRegister.userErrors.length) {
+
+        throw new Error(
+            JSON.stringify(
+                data.translationsRegister.userErrors,
+                null,
+                2
+            )
+        );
+
+    }
+
+    console.log("Arabic translation added ✅");
 
 }
 
@@ -498,7 +590,6 @@ async function publishProduct(productId) {
 
 }
 
-
 module.exports = {
 
     graphQL,
@@ -509,11 +600,9 @@ module.exports = {
 
     updateVariants,
 
+    registerTranslations,
+
     setInventory,
-
-    getLocationId,
-
-    getVariants,
 
     stageUpload,
 
