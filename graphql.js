@@ -353,6 +353,21 @@ mutation RegisterTranslations(
 }
 `;
 
+const ENABLE_INVENTORY_TRACKING = `
+mutation InventoryItemUpdate($id: ID!, $input: InventoryItemInput!) {
+  inventoryItemUpdate(id: $id, input: $input) {
+    inventoryItem {
+      id
+      tracked
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+`;
+
 module.exports = {
   CREATE_PRODUCT,
   CREATE_VARIANTS,
@@ -363,6 +378,7 @@ module.exports = {
   GET_LOCATIONS,
   SET_INVENTORY,
   ACTIVATE_INVENTORY,
+  ENABLE_INVENTORY_TRACKING,
   STAGED_UPLOAD,
   ATTACH_MEDIA,
   PUBLISH_PRODUCT

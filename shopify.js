@@ -13,6 +13,7 @@ const {
     GET_LOCATIONS,
     SET_INVENTORY,
     ACTIVATE_INVENTORY,
+    ENABLE_INVENTORY_TRACKING,
     STAGED_UPLOAD,
     ATTACH_MEDIA,
     PUBLISH_PRODUCT
@@ -93,8 +94,8 @@ async function createProduct(product) {
             product: {
                 title: product.title.en,
                 descriptionHtml: product.description.en,
-                vendor: product.vendor,
-                productType: product.productType,
+                vendor: product.vendor.en,
+                productType: product.productType.en,
                 status: "ACTIVE",
                 productOptions
             }
@@ -359,16 +360,20 @@ async function getLocationId() {
 
     console.log("Getting Locations...");
 
-    const data = await graphQL(
-        GET_LOCATIONS
-    );
+    const data = await graphQL(GET_LOCATIONS);
 
     console.log(data.locations.nodes);
 
-    return data.locations.nodes[0].id;
+    const location = data.locations.nodes.find(
+        l => l.name === "Shop location"
+    );
 
+    if (!location) {
+        throw new Error("Shop location not found");
+    }
+
+    return location.id;
 }
-
 async function getVariants(productId) {
 
     const data = await graphQL(
@@ -383,7 +388,7 @@ async function getVariants(productId) {
     return data.product.variants.nodes;
 
 }
-async function setInventory(productId, quantity = 50) {
+async function setInventory(productId, quantity = 5) {
 
     console.log("Setting inventory...");
 
@@ -392,14 +397,19 @@ async function setInventory(productId, quantity = 50) {
     const locationId = await getLocationId();
 
 
-    // Activate inventory first
+    // Enable inventory tracking first
     for (const variant of variants) {
+        await enableInventoryTracking(
+            variant.inventoryItem.id
+        );
+    }
 
+    // Activate inventory
+    for (const variant of variants) {
         await activateInventory(
             variant.inventoryItem.id,
             locationId
         );
-
     }
 
 
@@ -492,39 +502,51 @@ async function registerTranslations(
     const bodyDigest =
         content.find(c => c.key === "body_html")?.digest;
 
+    const vendorDigest =
+        content.find(c => c.key === "vendor")?.digest;
+
+    const productTypeDigest =
+        content.find(c => c.key === "product_type")?.digest;
+
     const translations = [];
 
     if (titleDigest) {
-
         translations.push({
-
             locale: "ar",
-
             key: "title",
-
             value: product.title.ar,
-
             translatableContentDigest: titleDigest
-
         });
-
     }
 
     if (bodyDigest) {
-
         translations.push({
-
             locale: "ar",
-
             key: "body_html",
-
             value: product.description.ar,
-
             translatableContentDigest: bodyDigest
-
         });
-
     }
+
+    if (vendorDigest && product.vendor?.ar) {
+        translations.push({
+            locale: "ar",
+            key: "vendor",
+            value: product.vendor.ar,
+            translatableContentDigest: vendorDigest
+        });
+    }
+
+    if (productTypeDigest && product.productType?.ar) {
+        translations.push({
+            locale: "ar",
+            key: "product_type",
+            value: product.productType.ar,
+            translatableContentDigest: productTypeDigest
+        });
+    }
+
+
 
     if (!translations.length) {
 
@@ -556,6 +578,28 @@ async function registerTranslations(
 
     console.log("Arabic translation added ✅");
 
+}
+
+async function enableInventoryTracking(inventoryItemId) {
+    const data = await graphQL(
+        ENABLE_INVENTORY_TRACKING,
+        {
+            id: inventoryItemId,
+            input: {
+                tracked: true
+            }
+        }
+    );
+
+    if (data.inventoryItemUpdate.userErrors.length) {
+        throw new Error(
+            JSON.stringify(
+                data.inventoryItemUpdate.userErrors,
+                null,
+                2
+            )
+        );
+    }
 }
 
 async function publishProduct(productId) {

@@ -42,7 +42,7 @@ async function uploadProduct(product) {
         );
         await setInventory(
             productId,
-            50
+            5
         );
 
         await registerTranslations(
