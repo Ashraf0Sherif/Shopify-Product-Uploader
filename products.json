@@ -1,3 +1,31 @@
 [
- 
+  {
+    "title": {
+      "en": "Classic Cotton T-Shirt",
+      "ar": "تيشيرت قطني كلاسيكي"
+    },
+    "description": {
+      "en": "A comfortable and breathable 100% cotton t-shirt, perfect for everyday casual wear.",
+      "ar": "تيشيرت مريح وعملي مصنوع من القطن بنسبة 100%، مثالي للارتداء اليومي."
+    },
+    "vendor": {
+      "en": "Zara",
+      "ar": "زارا"
+    },
+    "productType": {
+      "en": "T-Shirts",
+      "ar": "تيشيرتات"
+    },
+    "colors": ["Black", "White"],
+    "sizes": ["S", "M", "L"],
+    "variants": [
+      { "color": "Black", "size": "S", "price": 19.99, "sku": "ZRA-TSH-BLK-S" },
+      { "color": "Black", "size": "M", "price": 19.99, "sku": "ZRA-TSH-BLK-M" },
+      { "color": "Black", "size": "L", "price": 19.99, "sku": "ZRA-TSH-BLK-L" },
+      { "color": "White", "size": "S", "price": 19.99, "sku": "ZRA-TSH-WHT-S" },
+      { "color": "White", "size": "M", "price": 19.99, "sku": "ZRA-TSH-WHT-M" },
+      { "color": "White", "size": "L", "price": 19.99, "sku": "ZRA-TSH-WHT-L" }
+    ],
+    "image": "./images/tshirt.jpg"
+  }
 ]
