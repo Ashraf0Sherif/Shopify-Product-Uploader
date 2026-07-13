@@ -1,31 +1,29 @@
 [
   {
     "title": {
-      "en": "Classic Cotton T-Shirt",
-      "ar": "تيشيرت قطني كلاسيكي"
+      "en": "Samsung Galaxy Watch 7",
+      "ar": "ساعة سامسونج جالاكسي واتش 7"
     },
     "description": {
-      "en": "A comfortable and breathable 100% cotton t-shirt, perfect for everyday casual wear.",
-      "ar": "تيشيرت مريح وعملي مصنوع من القطن بنسبة 100%، مثالي للارتداء اليومي."
+      "en": "",
+      "ar": ""
     },
     "vendor": {
-      "en": "Zara",
-      "ar": "زارا"
+      "en": "Samsung",
+      "ar": "سامسونج"
     },
     "productType": {
-      "en": "T-Shirts",
-      "ar": "تيشيرتات"
+      "en": "Smart Watches",
+      "ar": "ساعات ذكية"
     },
-    "colors": ["Black", "White"],
-    "sizes": ["S", "M", "L"],
+    "colors": ["Black", "Silver"],
+    "sizes": ["40mm", "44mm"],
     "variants": [
-      { "color": "Black", "size": "S", "price": 19.99, "sku": "ZRA-TSH-BLK-S" },
-      { "color": "Black", "size": "M", "price": 19.99, "sku": "ZRA-TSH-BLK-M" },
-      { "color": "Black", "size": "L", "price": 19.99, "sku": "ZRA-TSH-BLK-L" },
-      { "color": "White", "size": "S", "price": 19.99, "sku": "ZRA-TSH-WHT-S" },
-      { "color": "White", "size": "M", "price": 19.99, "sku": "ZRA-TSH-WHT-M" },
-      { "color": "White", "size": "L", "price": 19.99, "sku": "ZRA-TSH-WHT-L" }
+      { "color": "Black", "size": "40mm", "price": 299.99, "sku": "SAM-GW7-BLK-40" },
+      { "color": "Black", "size": "44mm", "price": 329.99, "sku": "SAM-GW7-BLK-44" },
+      { "color": "Silver", "size": "40mm", "price": 299.99, "sku": "SAM-GW7-SLV-40" },
+      { "color": "Silver", "size": "44mm", "price": 329.99, "sku": "SAM-GW7-SLV-44" }
     ],
-    "image": "./images/tshirt.jpg"
+    "image": "./images/galaxy-watch7.jpg"
   }
 ]

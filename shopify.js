@@ -510,7 +510,7 @@ async function registerTranslations(
 
     const translations = [];
 
-    if (titleDigest) {
+    if (titleDigest && product.title?.ar?.trim()) {
         translations.push({
             locale: "ar",
             key: "title",
@@ -519,16 +519,16 @@ async function registerTranslations(
         });
     }
 
-    if (bodyDigest) {
-        translations.push({
-            locale: "ar",
-            key: "body_html",
-            value: product.description.ar,
-            translatableContentDigest: bodyDigest
-        });
-    }
+    if (bodyDigest && product.description?.ar?.trim()) {
+    translations.push({
+        locale: "ar",
+        key: "body_html",
+        value: product.description.ar.trim(),
+        translatableContentDigest: bodyDigest
+    });
+}
 
-    if (vendorDigest && product.vendor?.ar) {
+    if (vendorDigest && product.vendor?.ar?.trim()) {
         translations.push({
             locale: "ar",
             key: "vendor",
@@ -537,7 +537,7 @@ async function registerTranslations(
         });
     }
 
-    if (productTypeDigest && product.productType?.ar) {
+    if (productTypeDigest && product.productType?.ar?.trim()) {
         translations.push({
             locale: "ar",
             key: "product_type",
