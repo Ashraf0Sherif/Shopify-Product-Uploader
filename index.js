@@ -87,23 +87,6 @@ async function uploadProduct(product) {
 
 }
 
-async function main() {
-
-    const products = JSON.parse(
-        fs.readFileSync(
-            "./products.json",
-            "utf8"
-        )
-    );
-
-    for (const product of products) {
-
-        await uploadProduct(product);
-
-    }
-
-    console.log("\nDone ❤️");
-
-}
-
-main();
+module.exports = {
+    uploadProduct
+};

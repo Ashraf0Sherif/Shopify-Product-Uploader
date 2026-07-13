@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | Shopify Bulk Upload</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="logo">
+                <h1>تفاصيل المنتج</h1>
+                <p id="productSubtitle">جاري التحميل...</p>
+            </div>
+            <div class="header-actions">
+                <button id="uploadSingleBtn" class="btn btn-primary">رفع لـ Shopify 🚀</button>
+                <a href="/index.html" class="btn btn-secondary">العودة</a>
+            </div>
+        </header>
+
+        <main>
+            <div id="detailsContainer" class="details-container">
+                <div class="loading-spinner">جاري تحميل التفاصيل...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Specific logic for details page
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const index = urlParams.get('id');
+            if(index !== null) {
+                window.loadProductDetails(index);
+            } else {
+                document.getElementById('detailsContainer').innerHTML = '<p>المنتج غير موجود</p>';
+            }
+        });
+    </script>
+</body>
+</html>

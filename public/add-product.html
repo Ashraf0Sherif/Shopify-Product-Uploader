@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة منتج | Shopify Bulk Upload</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="logo">
+                <h1>إضافة منتج جديد</h1>
+                <p>أدخل بيانات المنتج والصور</p>
+            </div>
+            <div class="header-actions">
+                <a href="/index.html" class="btn btn-secondary">العودة للوحة التحكم</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="form-container glass-panel">
+                <form id="addProductForm">
+                    
+                    <div class="form-section">
+                        <h3>البيانات الأساسية</h3>
+                        <div class="form-group">
+                            <label>اسم المنتج (إنجليزي)</label>
+                            <input type="text" id="titleEn" required placeholder="e.g. Samsung Galaxy Watch">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم المنتج (عربي)</label>
+                            <input type="text" id="titleAr" required placeholder="مثال: ساعة سامسونج جالاكسي">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>الوصف (إنجليزي)</label>
+                            <textarea id="descEn" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>الوصف (عربي)</label>
+                            <textarea id="descAr" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>التصنيف والشركة</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>الماركة (إنجليزي)</label>
+                                <input type="text" id="vendorEn" required>
+                            </div>
+                            <div class="form-group">
+                                <label>الماركة (عربي)</label>
+                                <input type="text" id="vendorAr" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>نوع المنتج (إنجليزي)</label>
+                                <input type="text" id="typeEn" required>
+                            </div>
+                            <div class="form-group">
+                                <label>نوع المنتج (عربي)</label>
+                                <input type="text" id="typeAr" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3>الخيارات (Variants)</h3>
+                            <button type="button" class="btn btn-secondary" onclick="addVariantRow()">+ إضافة خيار</button>
+                        </div>
+                        
+                        <div id="variantsContainer">
+                            <!-- Variant Rows will go here -->
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>الصور</h3>
+                            <label>صور المنتج</label>
+                            <input type="file" id="productImages" name="images" multiple accept="image/*" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">حفظ المنتج</button>
+                    </div>
+
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

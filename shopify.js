@@ -16,7 +16,8 @@ const {
     ENABLE_INVENTORY_TRACKING,
     STAGED_UPLOAD,
     ATTACH_MEDIA,
-    PUBLISH_PRODUCT
+    PUBLISH_PRODUCT,
+    GET_SHOPIFY_PRODUCTS
 } = require("./graphql");
 
 const BASE_URL =
@@ -58,6 +59,174 @@ async function graphQL(query, variables = {}) {
 
 
     return response.data.data;
+}
+
+async function getShopifyProducts() {
+    console.log("Getting Shopify products via Storefront API...");
+    const url = `https://${process.env.STORE_URL}/api/2024-01/graphql.json`;
+    
+    const query = `
+    query {
+      products(first: 50, sortKey: CREATED_AT, reverse: true) {
+        edges {
+          node {
+            id
+            handle
+            title
+            images(first: 1) {
+              edges {
+                node {
+                  url
+                }
+              }
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  price {
+                    amount
+                  }
+                  title
+                  sku
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    `;
+
+    const response = await axios.post(url, { query }, {
+        headers: {
+            "Content-Type": "application/json",
+            "X-Shopify-Storefront-Access-Token": process.env.STOREFRONT_TOKEN
+        }
+    });
+
+    if (response.data.errors) {
+        throw new Error(JSON.stringify(response.data.errors));
+    }
+
+    const products = response.data.data.products.edges.map(edge => edge.node);
+
+    // Map Storefront GraphQL response to expected format for the frontend
+    return products.map(p => ({
+        id: p.id,
+        handle: p.handle,
+        title: p.title,
+        images: {
+            nodes: p.images.edges.map(img => ({ url: img.node.url }))
+        },
+        variants: {
+            nodes: p.variants.edges.map(v => ({ price: v.node.price.amount, title: v.node.title, sku: v.node.sku }))
+        }
+    }));
+}
+
+async function getShopifyProductByHandle(handle) {
+    console.log(`Getting Shopify product details for handle: ${handle}...`);
+    const url = `https://${process.env.STORE_URL}/api/2024-01/graphql.json`;
+    
+    const query = `
+    query GetProductByHandle($handle: String!) {
+      productByHandle(handle: $handle) {
+        id
+        title
+        handle
+        description
+        descriptionHtml
+        vendor
+        productType
+        collections(first: 5) {
+          edges {
+            node {
+              id
+              title
+              handle
+            }
+          }
+        }
+        priceRange {
+          minVariantPrice {
+            amount
+            currencyCode
+          }
+          maxVariantPrice {
+            amount
+            currencyCode
+          }
+        }
+        images(first: 10) {
+          edges {
+            node {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
+        }
+        variants(first: 20) {
+          edges {
+            node {
+              id
+              title
+              availableForSale
+              selectedOptions {
+                name
+                value
+              }
+              priceV2 {
+                amount
+                currencyCode
+              }
+              quantityAvailable
+            }
+          }
+        }
+      }
+    }
+    `;
+
+    const response = await axios.post(url, { query, variables: { handle } }, {
+        headers: {
+            "Content-Type": "application/json",
+            "X-Shopify-Storefront-Access-Token": process.env.STOREFRONT_TOKEN
+        }
+    });
+
+    if (response.data.errors) {
+        throw new Error(JSON.stringify(response.data.errors));
+    }
+
+    return response.data.data.productByHandle;
+}
+
+async function deleteShopifyProduct(id) {
+    console.log(`Deleting Shopify product with ID: ${id}...`);
+    
+    const query = `
+    mutation ProductDelete($id: ID!) {
+      productDelete(input: { id: $id }) {
+        deletedProductId
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+    `;
+
+    const data = await graphQL(query, { id });
+
+    if (data.productDelete.userErrors.length > 0) {
+        throw new Error(JSON.stringify(data.productDelete.userErrors, null, 2));
+    }
+
+    console.log(`Product ${data.productDelete.deletedProductId} deleted successfully ✅`);
+    return data.productDelete;
 }
 
 async function createProduct(product) {
@@ -653,6 +822,10 @@ module.exports = {
 
     attachImage,
 
-    publishProduct
+    publishProduct,
+
+    getShopifyProducts,
+    getShopifyProductByHandle,
+    deleteShopifyProduct
 
 };

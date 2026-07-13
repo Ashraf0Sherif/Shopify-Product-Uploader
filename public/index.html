@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify Bulk Upload | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="logo">
+                <h1>لوحة تحكم المنتجات</h1>
+                <p>إدارة الرفع لمنصة Shopify</p>
+            </div>
+            <div class="header-actions">
+                <button id="uploadAllBtn" class="btn btn-primary">رفع الكل لـ Shopify</button>
+                <a href="/add-product.html" class="btn btn-secondary">إضافة منتج جديد +</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="stats-container">
+                <div class="stat-card glass-panel">
+                    <h3>إجمالي المنتجات</h3>
+                    <p id="totalProductsCount" class="stat-value">0</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('local')">المنتجات المحلية (لدينا)</button>
+                <button class="tab-btn" onclick="switchTab('shopify')">منتجات Shopify المرفوعة</button>
+            </div>
+
+            <section id="localSection" class="products-section active-section">
+                <div class="section-header">
+                    <h2>المنتجات المحلية</h2>
+                </div>
+                <div id="productsGrid" class="products-grid">
+                    <!-- Products will be injected here via JS -->
+                    <div class="loading-spinner">جاري التحميل...</div>
+                </div>
+            </section>
+
+            <section id="shopifySection" class="products-section" style="display: none;">
+                <div class="section-header">
+                    <h2>منتجات المتجر الحية</h2>
+                </div>
+                <div id="shopifyGrid" class="products-grid">
+                    <!-- Shopify Products will be injected here via JS -->
+                    <div class="loading-spinner">جاري تحميل منتجات Shopify...</div>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            function switchTab(tab) {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('localSection').style.display = 'none';
+                document.getElementById('shopifySection').style.display = 'none';
+
+                if (tab === 'local') {
+                    document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                    document.getElementById('localSection').style.display = 'block';
+                } else {
+                    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                    document.getElementById('shopifySection').style.display = 'block';
+                    if (window.loadShopifyProducts) window.loadShopifyProducts();
+                }
+            }
+        </script>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

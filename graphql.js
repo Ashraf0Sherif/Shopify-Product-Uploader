@@ -368,6 +368,29 @@ mutation InventoryItemUpdate($id: ID!, $input: InventoryItemInput!) {
 }
 `;
 
+const GET_SHOPIFY_PRODUCTS = `
+query GetShopifyProducts {
+  products(first: 50, sortKey: CREATED_AT, reverse: true) {
+    nodes {
+      id
+      title
+      images(first: 1) {
+        nodes {
+          url
+        }
+      }
+      variants(first: 10) {
+        nodes {
+          price
+          title
+          sku
+        }
+      }
+    }
+  }
+}
+`;
+
 module.exports = {
   CREATE_PRODUCT,
   CREATE_VARIANTS,
@@ -381,5 +404,6 @@ module.exports = {
   ENABLE_INVENTORY_TRACKING,
   STAGED_UPLOAD,
   ATTACH_MEDIA,
-  PUBLISH_PRODUCT
+  PUBLISH_PRODUCT,
+  GET_SHOPIFY_PRODUCTS
 };
