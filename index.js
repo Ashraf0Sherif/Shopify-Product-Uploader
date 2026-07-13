@@ -50,22 +50,23 @@ async function uploadProduct(product) {
             product
         );
 
-        // 3- Stage Upload
-        const stagedTarget = await stageUpload(
-            product.image
-        );
+        // 3- Stage and Upload Images
+        const imageUrls = [];
+        const imagesToUpload = product.images || (product.image ? [product.image] : []);
 
-        // 4- Upload Image
-        const imageUrl = await uploadImage(
-            stagedTarget,
-            product.image
-        );
+        for (const imgPath of imagesToUpload) {
+            const stagedTarget = await stageUpload(imgPath);
+            const imageUrl = await uploadImage(stagedTarget, imgPath);
+            imageUrls.push(imageUrl);
+        }
 
-        // 5- Attach Image
-        await attachImage(
-            productId,
-            imageUrl
-        );
+        // 5- Attach Images
+        if (imageUrls.length > 0) {
+            await attachImage(
+                productId,
+                imageUrls
+            );
+        }
 
         console.log("Image Attached ✅");
 

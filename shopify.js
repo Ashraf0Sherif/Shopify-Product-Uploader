@@ -324,20 +324,21 @@ async function stageUpload(imagePath) {
 
 }
 
-async function attachImage(productId, imageUrl) {
+async function attachImage(productId, imageUrls) {
 
-    console.log("Attaching image...");
+    console.log("Attaching images...");
+
+    const urls = Array.isArray(imageUrls) ? imageUrls : [imageUrls];
+    const media = urls.map(url => ({
+        originalSource: url,
+        mediaContentType: "IMAGE"
+    }));
 
     const data = await graphQL(
         ATTACH_MEDIA,
         {
             productId,
-            media: [
-                {
-                    originalSource: imageUrl,
-                    mediaContentType: "IMAGE"
-                }
-            ]
+            media
         }
     );
 

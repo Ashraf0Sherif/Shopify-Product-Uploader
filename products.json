@@ -1,29 +1,29 @@
 [
   {
     "title": {
-      "en": "Samsung Galaxy Watch 7",
-      "ar": "ساعة سامسونج جالاكسي واتش 7"
+      "en": "Apple AirPods Pro 2",
+      "ar": "ابل ايربودز برو 2"
     },
     "description": {
-      "en": "",
-      "ar": ""
+      "en": "Active Noise Cancellation",
+      "ar": "عزل ضوضاء نشط"
     },
     "vendor": {
-      "en": "Samsung",
-      "ar": "سامسونج"
+      "en": "Apple",
+      "ar": "ابل"
     },
     "productType": {
-      "en": "Smart Watches",
-      "ar": "ساعات ذكية"
+      "en": "Headphones",
+      "ar": "سماعات"
     },
-    "colors": ["Black", "Silver"],
-    "sizes": ["40mm", "44mm"],
+    "colors": ["White"],
+    "sizes": ["One Size"],
     "variants": [
-      { "color": "Black", "size": "40mm", "price": 299.99, "sku": "SAM-GW7-BLK-40" },
-      { "color": "Black", "size": "44mm", "price": 329.99, "sku": "SAM-GW7-BLK-44" },
-      { "color": "Silver", "size": "40mm", "price": 299.99, "sku": "SAM-GW7-SLV-40" },
-      { "color": "Silver", "size": "44mm", "price": 329.99, "sku": "SAM-GW7-SLV-44" }
+      { "color": "White", "size": "One Size", "price": 249.99, "sku": "APP-AIRPODS-PRO-2" }
     ],
-    "image": "./images/galaxy-watch7.jpg"
+    "images": [
+      "./images/image_1.jpg",
+      "./images/image_2.jpg"
+    ]
   }
 ]
